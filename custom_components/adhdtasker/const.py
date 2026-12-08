@@ -27,12 +27,16 @@ SERVICE_ADD_INTERRUPT = "add_interrupt"
 SERVICE_CLAIM_TASK = "claim_task"
 SERVICE_COMPLETE_TASK = "complete_task"
 SERVICE_APPROVE_TASK = "approve_task"
+SERVICE_DELETE_TASK = "delete_task"
 SERVICE_PING = "ping"
+# Every name here needs a block in services.yaml AND an entry under "services" in both
+# strings.json and translations/en.json, or HA shows a raw key where the description belongs.
 SERVICE_NAMES = (
     SERVICE_ADD_TASK,
     SERVICE_ADD_INTERRUPT,
     SERVICE_CLAIM_TASK,
     SERVICE_COMPLETE_TASK,
     SERVICE_APPROVE_TASK,
+    SERVICE_DELETE_TASK,
     SERVICE_PING,
 )

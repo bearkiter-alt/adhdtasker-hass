@@ -33,6 +33,7 @@ from .const import (
     SERVICE_APPROVE_TASK,
     SERVICE_CLAIM_TASK,
     SERVICE_COMPLETE_TASK,
+    SERVICE_DELETE_TASK,
     SERVICE_NAMES,
     SERVICE_PING,
 )
@@ -63,6 +64,16 @@ TASK_TARGET_SCHEMA = vol.Schema(
         vol.Optional("task_id"): cv.string,
         vol.Optional("task_title"): cv.string,
         vol.Optional("profile"): cv.string,
+    }
+)
+# Deliberately NOT TASK_TARGET_SCHEMA: that one carries an optional `profile`, which means
+# nothing for a delete. voluptuous rejects unknown keys, so a caller who passes `profile`
+# here gets an error instead of a silently ignored field on a destructive call.
+DELETE_TASK_SCHEMA = vol.Schema(
+    {
+        **_ENTRY,
+        vol.Optional("task_id"): cv.string,
+        vol.Optional("task_title"): cv.string,
     }
 )
 PING_SCHEMA = vol.Schema(
@@ -246,6 +257,11 @@ def _async_register_services(hass: HomeAssistant) -> None:
             coord.api.approve_task(task_id=tid, title=ttl, profile=call.data.get("profile")),
         )
 
+    async def _delete_task(call: ServiceCall) -> None:
+        coord = _coordinator(call)
+        tid, ttl = _require_target(call)
+        await _run(coord, coord.api.delete_task(task_id=tid, title=ttl))
+
     async def _ping(call: ServiceCall) -> None:
         coord = _coordinator(call)
         await _run(
@@ -269,6 +285,9 @@ def _async_register_services(hass: HomeAssistant) -> None:
     )
     hass.services.async_register(
         DOMAIN, SERVICE_APPROVE_TASK, _approve_task, schema=TASK_TARGET_SCHEMA
+    )
+    hass.services.async_register(
+        DOMAIN, SERVICE_DELETE_TASK, _delete_task, schema=DELETE_TASK_SCHEMA
     )
     hass.services.async_register(DOMAIN, SERVICE_PING, _ping, schema=PING_SCHEMA)
     hass.data[_SERVICES_KEY] = True

@@ -93,6 +93,15 @@
         "profile": { "name": "Profile", "description": "Who gets the points (blank = whoever claimed it)." }
       }
     },
+    "delete_task": {
+      "name": "Delete task",
+      "description": "Remove a task or interrupt outright. Unconditional and not undoable, a task already marked done included; points already banked are not clawed back.",
+      "fields": {
+        "config_entry_id": { "name": "Family", "description": "Which ADHDTasker family." },
+        "task_id": { "name": "Task ID", "description": "The task id. Provide this or a title." },
+        "task_title": { "name": "Task title", "description": "Match by title instead of id. Deletes the first match, so prefer the id." }
+      }
+    },
     "ping": {
       "name": "Ping family",
       "description": "Send a push notification to the whole family or one profile.",

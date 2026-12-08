@@ -30,7 +30,7 @@ family-scoped API documented at <https://adhdtasker.com/home-assistant.html>. No
 **Button** — `button.<family>_adhdtasker_refresh`.
 
 **Services** — `adhdtasker.add_task`, `add_interrupt`, `claim_task`, `complete_task`,
-`approve_task`, `ping`.
+`approve_task`, `delete_task`, `ping`.
 
 **Event** — `adhdtasker_event` fires on the bus for every webhook (secret stripped).
 

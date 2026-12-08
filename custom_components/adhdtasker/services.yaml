@@ -160,6 +160,35 @@ approve_task:
       selector:
         text:
 
+delete_task:
+  name: Delete task
+  description: >-
+    Remove a task or interrupt outright. UNCONDITIONAL and not undoable: it deletes the
+    task whatever state it is in, a task already marked done included. Points already
+    banked are not clawed back (the ledger keeps its entry), but the task itself is gone.
+    To clear an interrupt someone has dealt with, ticking it off the to-do list does the
+    same thing; this service is for automations that need to withdraw a task they raised.
+  fields:
+    config_entry_id:
+      name: Family
+      description: Which ADHDTasker family (only needed with more than one).
+      required: false
+      selector:
+        config_entry:
+          integration: adhdtasker
+    task_id:
+      name: Task ID
+      description: The task id. Provide this or a title.
+      required: false
+      selector:
+        text:
+    task_title:
+      name: Task title
+      description: Match by title instead of id. Deletes the first match, so prefer the id.
+      required: false
+      selector:
+        text:
+
 ping:
   name: Ping family
   description: Send a push notification to the whole family or one profile.

@@ -5,7 +5,7 @@ chore-and-rewards app.
 
 - **To-do entity** for the board — add / complete / rename / delete tasks.
 - **Sensors** — open & pending counts, per-kid points & balance, last event.
-- **Services** — add_task, add_interrupt, claim_task, complete_task, approve_task, ping.
+- **Services** — add_task, add_interrupt, claim_task, complete_task, approve_task, delete_task, ping.
 - **Webhook push** + `adhdtasker_event` bus event for automations.
 
 Set-up is one step: paste the API key from the web app (**Manage → Inbound API**).

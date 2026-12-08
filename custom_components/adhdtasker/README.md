@@ -16,7 +16,9 @@ It talks to the same family‑scoped inbound API documented at
 
 **To‑do entity** — `todo.<family>_adhdtasker_board`
 - Shows every open task. **Type a new item** → creates a task. **Tick one off** → completes
-  it and awards its points. (There's no rename/delete API, so those are ignored.)
+  it and awards its points — except an **interrupt**, which a tick clears off the board
+  instead, because interrupts don't earn points. **Rename** updates the title; **delete**
+  removes the task.
 
 **Sensors**
 - `sensor.<family>_adhdtasker_open_tasks` — open task count; attributes: `todo`, `in_progress`,
@@ -30,7 +32,7 @@ It talks to the same family‑scoped inbound API documented at
 **Button** — `button.<family>_adhdtasker_refresh` — pull fresh board state between polls.
 
 **Services** — `adhdtasker.add_task`, `add_interrupt`, `claim_task`, `complete_task`,
-`approve_task`, `ping`.
+`approve_task`, `delete_task`, `ping`.
 
 **Event** — `adhdtasker_event` fires on the HA bus for every webhook (secret stripped), so
 you can drive announcements/lights from `task.completed`, `task.due`, `ping`, etc.

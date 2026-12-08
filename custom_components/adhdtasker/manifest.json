@@ -11,7 +11,7 @@
   "documentation": "https://adhdtasker.com/home-assistant.html",
   "integration_type": "service",
   "iot_class": "cloud_polling",
-  "issue_tracker": "https://github.com/bearkiter-alt/ADHDTasker/issues",
+  "issue_tracker": "https://github.com/bearkiter-alt/adhdtasker-hass/issues",
   "requirements": [],
-  "version": "0.1.6"
+  "version": "0.1.7"
 }
