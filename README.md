@@ -24,7 +24,7 @@ family-scoped API documented at <https://adhdtasker.com/home-assistant.html>. No
   `leaderboard`. The example dashboard renders tasks as tap-through links with their steps
   as read-only ☐/☑.
 - `sensor.<family>_adhdtasker_pending_approval` — tasks waiting for a parent.
-- `sensor.<family>_adhdtasker_<name>_points` / `_balance` — one pair per profile.
+- `sensor.<family>_adhdtasker_<name>_points` / `_bank` — one pair per profile.
 - `sensor.<family>_adhdtasker_last_event` — most recent webhook event (state = event, attrs = payload).
 
 **Button** — `button.<family>_adhdtasker_refresh`.
