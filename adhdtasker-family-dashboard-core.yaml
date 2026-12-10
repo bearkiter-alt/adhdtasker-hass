@@ -3,7 +3,7 @@
 # New dashboard -> Edit -> ⋮ -> Raw configuration editor -> replace all with this.
 #
 # SETUP IS ONE FIND/REPLACE: swap "FAMILY_adhdtasker" for your family's slug, e.g.
-# the Muir family => "muir_adhdtasker". The exact ids are in Developer Tools -> States
+# the Doe family => "doe_adhdtasker". The exact ids are in Developer Tools -> States
 # (entity ids ARE prefixed with the family name).
 #
 # CORE CARDS ONLY, with ONE clearly-marked optional extra. Everything works on a stock

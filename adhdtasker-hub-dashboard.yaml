@@ -4,7 +4,7 @@
 # own data. Four views: Today, Chores, Bank, Parent.
 #
 # SETUP IS ONE FIND/REPLACE: swap "FAMILY_adhdtasker" for your family's slug, e.g.
-# the Muir family => "muir_adhdtasker". Exact ids are in Developer Tools -> States.
+# the Doe family => "doe_adhdtasker". Exact ids are in Developer Tools -> States.
 # Nothing is per-child: people, chores and rewards are all generated from the
 # `leaderboard`, `tasks` and `rewards` attributes of ONE sensor.
 #

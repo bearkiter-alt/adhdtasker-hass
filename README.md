@@ -10,7 +10,7 @@ family-scoped API documented at <https://adhdtasker.com/home-assistant.html>. No
 ## What you get
 
 > Entity IDs include your **family name** — replace `<family>` below with your family's slug
-> (lowercase, e.g. the Muir family → `todo.muir_adhdtasker_board`). The exact ids are in
+> (lowercase, e.g. the Doe family → `todo.doe_adhdtasker_board`). The exact ids are in
 > **Developer Tools → States**.
 
 **To-do entity** — `todo.<family>_adhdtasker_board`
@@ -82,7 +82,7 @@ in the app to reject spoofed POSTs.
 
 ## Dashboards
 Three ready-to-paste Lovelace dashboards, all set up with a single find/replace of
-`FAMILY_adhdtasker` for your family's slug (e.g. `muir_adhdtasker` — the exact ids are in
+`FAMILY_adhdtasker` for your family's slug (e.g. `doe_adhdtasker` — the exact ids are in
 **Developer Tools → States**). None of them need per-child editing: people, chores and
 rewards are generated from the `leaderboard`, `tasks` and `rewards` attributes of one sensor,
 so adding or renaming a kid changes nothing.
