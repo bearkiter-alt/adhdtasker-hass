@@ -1,0 +1,42 @@
+# HACS validation for the PUBLISHED CLONE. Publish map: docs/state/home-assistant.md.
+#
+# THIS COPY IS INERT AND MUST STAY SO. GitHub Actions reads only `.github/workflows/`
+# at a repository's ROOT, so nothing here runs against the monorepo — which is not a
+# HACS repository and would fail every check. The live copy is this path with the
+# `ha/` prefix stripped, the same rule as every other paired file:
+#
+#   ha/.github/workflows/validate.yml  ->  bearkiter-alt/adhdtasker-hass
+#                                          .github/workflows/validate.yml
+#
+# It lives here rather than only in the clone so that it is greppable from the
+# monorepo. Six clone files already have no counterpart here, and that is how a dead
+# sensor id and a family surname both survived a fix (decisions 65 and 66).
+#
+# THE BADGE IS THE RISK. The clone's README badge renders the latest run on the
+# clone's DEFAULT BRANCH, and `hacs.json` sets `render_readme: true`, so that README
+# is the HACS store listing every prospective user sees. A red run on `main` is
+# public. Prove any change on a branch first.
+#
+# NO `ignore:` LIST, on purpose: suppressing a check hides it from the only page
+# that reports it. `topics` and `brands` are meant to be fixed, not ignored —
+# `brands` is satisfied by a local `custom_components/adhdtasker/brand/icon.png`
+# (singular `brand`, existence only) without any PR to home-assistant/brands.
+name: Validate
+
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: "0 6 * * *"
+  workflow_dispatch:
+
+jobs:
+  hacs:
+    name: HACS
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: HACS validation
+        uses: hacs/action@main
+        with:
+          category: integration
