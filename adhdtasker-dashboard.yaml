@@ -2,7 +2,7 @@
 # New dashboard → Edit → ⋮ → Raw configuration editor → replace all with this.
 #
 # IMPORTANT: entity IDs include your family name. Replace FAMILY below with your family's
-# slug — lowercase, e.g. the Doe family => sensor.doe_adhdtasker_open_tasks. The exact ids
+# slug — lowercase, e.g. the Hayes family => sensor.hayes_adhdtasker_open_tasks. The exact ids
 # are in Developer Tools → States. (Find/replace "FAMILY_adhdtasker" → "<yourslug>_adhdtasker".)
 # `perform-action` / `perform_action` is HA 2024.8+ (use call-service / service on older cores).
 # For a fielded "add task / ping" composer, see ha/adhdtasker-helpers.yaml.

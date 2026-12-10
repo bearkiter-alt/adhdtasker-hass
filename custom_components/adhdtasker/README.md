@@ -11,7 +11,7 @@ It talks to the same family‑scoped inbound API documented at
 ## What you get
 
 > Entity IDs include your **family name** — replace `<family>` below with your family's slug
-> (lowercase, e.g. the Doe family → `todo.doe_adhdtasker_board`). The exact ids are in
+> (lowercase, e.g. the Hayes family → `todo.hayes_adhdtasker_board`). The exact ids are in
 > **Developer Tools → States**.
 
 **To‑do entity** — `todo.<family>_adhdtasker_board`
