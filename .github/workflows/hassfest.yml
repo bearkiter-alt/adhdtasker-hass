@@ -1,0 +1,48 @@
+# Home Assistant hassfest validation for the PUBLISHED CLONE.
+# Publish map: docs/state/home-assistant.md.
+#
+# THIS COPY IS INERT AND MUST STAY SO, exactly like `validate.yml` beside it.
+# GitHub Actions reads only `.github/workflows/` at a repository's ROOT, so nothing
+# here runs against the monorepo — which is not a Home Assistant integration
+# repository. The live copy is this path with the `ha/` prefix stripped, the same
+# rule as every other paired file:
+#
+#   ha/.github/workflows/hassfest.yml  ->  bearkiter-alt/adhdtasker-hass
+#                                          .github/workflows/hassfest.yml
+#
+# WHY A SEPARATE FILE AND NOT A SECOND JOB IN `validate.yml` (decision 69): a badge
+# is per WORKFLOW FILE and goes red when ANY job in that file fails. The clone's
+# README carries the `validate.yml` badge, and `hacs.json` sets
+# `render_readme: true`, which makes that README the HACS store listing. Putting
+# hassfest in `validate.yml` would hang a second, independent failure mode behind
+# the listing's badge — and hassfest tracks Home Assistant core's `dev`, so a check
+# added upstream can redden it with no change here. Separate files keep the public
+# badge measuring only the HACS checks. DO NOT add a hassfest badge to the README:
+# that re-couples what this split exists to separate.
+#
+# WHAT IT RUNS, read from source rather than docs: the action takes no inputs at
+# all. It registers a problem matcher for `* [ERROR]` / `* [WARNING]` lines and runs
+# `ghcr.io/home-assistant/hassfest`, whose entrypoint finds every
+# `custom_components/*/manifest.json` and calls core's hassfest with one
+# `--integration-path` per match. That selects the 25 integration plugins and skips
+# the 9 core-only ones. There is no way to ignore an individual check.
+name: hassfest
+
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: "0 7 * * *"
+  workflow_dispatch:
+
+jobs:
+  hassfest:
+    name: hassfest
+    runs-on: ubuntu-latest
+    steps:
+      # v7, NOT the `@v4` in Home Assistant's own documented example: v4 runs on
+      # Node 20 and GitHub annotates every job that uses it as deprecated. Do not
+      # "correct" this back.
+      - uses: actions/checkout@v7
+      - name: Home Assistant hassfest
+        uses: home-assistant/actions/hassfest@master
