@@ -15,6 +15,11 @@ from homeassistant.config_entries import (
 )
 from homeassistant.core import callback
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
+from homeassistant.helpers.selector import (
+    TextSelector,
+    TextSelectorConfig,
+    TextSelectorType,
+)
 
 from .api import AdhdtaskerApiClient, AdhdtaskerAuthError, AdhdtaskerError
 from .const import (
@@ -56,7 +61,9 @@ class AdhdtaskerConfigFlow(ConfigFlow, domain=DOMAIN):
 
         schema = vol.Schema(
             {
-                vol.Required(CONF_API_KEY): str,
+                vol.Required(CONF_API_KEY): TextSelector(
+                    TextSelectorConfig(type=TextSelectorType.PASSWORD)
+                ),
                 vol.Optional(CONF_BASE_URL, default=DEFAULT_API_URL): str,
             }
         )
@@ -81,7 +88,13 @@ class AdhdtaskerConfigFlow(ConfigFlow, domain=DOMAIN):
                 )
         return self.async_show_form(
             step_id="reauth_confirm",
-            data_schema=vol.Schema({vol.Required(CONF_API_KEY): str}),
+            data_schema=vol.Schema(
+                {
+                    vol.Required(CONF_API_KEY): TextSelector(
+                        TextSelectorConfig(type=TextSelectorType.PASSWORD)
+                    )
+                }
+            ),
             errors=errors,
         )
 
@@ -123,7 +136,7 @@ class AdhdtaskerOptionsFlow(OptionsFlow):
                 ): vol.All(vol.Coerce(int), vol.Range(min=15, max=3600)),
                 vol.Optional(
                     CONF_SECRET, default=opts.get(CONF_SECRET, "")
-                ): str,
+                ): TextSelector(TextSelectorConfig(type=TextSelectorType.PASSWORD)),
             }
         )
         return self.async_show_form(step_id="init", data_schema=schema)
